@@ -424,49 +424,41 @@ Team of 5
 
 )}
               <button
+  type="button"
+  onClick={() => {
 
-type="button"
-onClick={() =>{
-  onClose();
+    // Check all mandatory fields
+    const missingField = fields.find(
+      field => !formData[field.id]?.trim()
+    );
 
-navigate('/payment', {
+    if (missingField) {
+      alert(`Please enter ${missingField.label}`);
+      return;
+    }
 
-state: {
+    // Check participation type
+    if (type === 'internship' && !participantType) {
+      alert('Please select Individual or Team of 5');
+      return;
+    }
 
-type,
+    navigate('/payment', {
+      state: {
+        type,
+        itemName,
+        formData,
+        participantType,
+        price: getInternshipPrice()
+      }
+    });
 
-itemName,
+    onClose();
+  }}
 
-formData,
-
-participantType,
-
-price:getInternshipPrice()
-
-}
-
-});
-if (
-type === 'internship' &&
-!participantType
-) {
-
-alert(
-'Please select Individual or Team of 5'
-);
-
-return;
-
-}
-
-}}
-
-className="w-full py-3 mt-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-brand-purple to-brand-pink"
-
+  className="w-full py-3 mt-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-brand-purple to-brand-pink"
 >
-
-Proceed to Payment
-
+  Proceed to Payment
 </button>
 
             </form>
